@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المعمل الافتراضي لفحص وإصلاح القطع الإلكترونية</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">⚡</span>
+    <div>
+      <h1>المعمل الافتراضي للإلكترونيات</h1>
+      <small>فحص · فك · تكبير · لحام · إصلاح</small>
+    </div>
+  </div>
+  <div class="chips">
+    <span class="chip" id="chip-iron" title="المكواة">🔥 المكواة: <b>مطفأة</b></span>
+    <span class="chip" id="chip-air" title="الهواء الساخن">💨 الهواء: <b>مطفأ</b></span>
+    <span class="chip" id="chip-psu" title="مزود الطاقة">🔌 الطاقة: <b>مفصولة</b></span>
+    <span class="chip" id="chip-inv" title="المخزون">📦 المخزون: <b>0</b></span>
+    <span class="chip chip-score" id="chip-score" title="النقاط">🏆 <b>0</b></span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="home">🏠 الرئيسية</button>
+  <button class="tab" data-tab="bench">🧪 طاولة الفحص والإصلاح</button>
+  <button class="tab" data-tab="tools">🛠️ أدوات الفك</button>
+  <button class="tab" data-tab="scope">🔬 أجهزة التكبير</button>
+  <button class="tab" data-tab="cabinet">🗄️ دواليب القطع</button>
+  <button class="tab" data-tab="wires">🧵 الأسلاك</button>
+  <button class="tab" data-tab="station">♨️ محطة اللحام</button>
+</nav>
+
+<main>
+  <!-- ===================== HOME ===================== -->
+  <section class="section active" id="sec-home">
+    <div class="hero panel">
+      <h2>مرحبًا بك في معملك الافتراضي</h2>
+      <p>معمل تفاعلي كامل تتدرّب فيه على تشخيص الأعطال في اللوحات الإلكترونية، وفك الأجهزة بالأدوات الصحيحة، وفحص القطع المجهرية بالمكبرات والمجاهر، واختيار القطع من الدواليب، واختيار الأسلاك المناسبة، والتحكم في محطة لحام متعددة الأغراض.</p>
+      <div class="flow">
+        <span>① شغّل محطة اللحام</span><i>←</i>
+        <span>② خذ قطع الغيار من الدواليب</span><i>←</i>
+        <span>③ افحص اللوحة بالملتيميتر</span><i>←</i>
+        <span>④ فك القطعة التالفة</span><i>←</i>
+        <span>⑤ ركّب البديل والحمه</span><i>←</i>
+        <span>⑥ شغّل واختبر</span>
+      </div>
+    </div>
+    <div class="grid cards-4" id="home-cards"></div>
+    <div class="grid cols-2">
+      <div class="panel">
+        <h3>⚠️ قواعد السلامة في المعمل</h3>
+        <ul class="safety">
+          <li>افصل الطاقة دائمًا قبل قياس المقاومة أو الاستمرارية أو اللحام.</li>
+          <li>ارتدِ سوار التفريغ الكهروستاتيكي (ESD) واعمل على حصيرة مؤرضة.</li>
+          <li>شغّل شفاط الدخان أثناء اللحام، ولا تستنشق أبخرة الفلكس.</li>
+          <li>أعِد المكواة إلى حاملها دائمًا، ولا تلمس الطرف (يصل إلى 480°م).</li>
+          <li>فرّغ المكثفات الكبيرة قبل لمسها، خاصة في مزودات الطاقة.</li>
+          <li>ارتدِ نظارة واقية عند قص الأطراف أو استخدام الهواء الساخن.</li>
+          <li>اغسل يديك بعد التعامل مع قصدير الرصاص.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>🎯 كيف تحصل على النقاط؟</h3>
+        <ul class="safety good">
+          <li>+10 لكل قطعة تالفة تكتشفها وتزيلها.</li>
+          <li>+15 لكل قطعة بديلة صحيحة تلحمها.</li>
+          <li>+50 عند تشغيل الدائرة بنجاح بعد الإصلاح.</li>
+          <li>+10 لكل عيب تكتشفه تحت المجهر.</li>
+          <li>+40 عند إكمال فك الجهاز بالترتيب الصحيح.</li>
+          <li>−5 عند القياس أو اللحام والدائرة موصولة بالطاقة، أو إزالة قطعة سليمة.</li>
+        </ul>
+        <button class="btn danger sm" id="reset-all">إعادة ضبط المعمل بالكامل</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BENCH ===================== -->
+  <section class="section" id="sec-bench">
+    <div class="bench-layout">
+      <aside class="panel toolbox">
+        <h3>صندوق الأدوات</h3>
+        <div class="tool-list" id="bench-tools"></div>
+        <div class="tool-hint" id="tool-hint"></div>
+      </aside>
+
+      <div class="bench-center">
+        <div class="panel board-panel">
+          <div class="board-head">
+            <div>
+              <h3>لوحة مؤقت وامض (NE555) — <span id="case-title">الحالة #1</span></h3>
+              <p class="muted" id="case-symptom"></p>
+            </div>
+            <div class="row gap">
+              <button class="btn" id="bench-power">🔌 توصيل الطاقة</button>
+              <button class="btn ghost" id="bench-new">🎲 حالة جديدة</button>
+            </div>
+          </div>
+          <div class="board-wrap"><svg id="board" viewBox="0 0 820 480"></svg></div>
+          <div class="legend">
+            <span><i class="dot st-installed"></i>مثبتة</span>
+            <span><i class="dot st-molten"></i>لحام منصهر</span>
+            <span><i class="dot st-desoldered"></i>مفكوكة اللحام</span>
+            <span><i class="dot st-empty"></i>مكان فارغ</span>
+            <span><i class="dot st-placed"></i>موضوعة بلا لحام</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="bench-side">
+        <div class="panel meter">
+          <h3>جهاز الملتيميتر الرقمي</h3>
+          <div class="meter-body">
+            <div class="lcd" id="meter-lcd">----</div>
+            <div class="lcd-note" id="meter-note">اختر وضع القياس ثم انقر على قطعة</div>
+            <div class="meter-modes" id="meter-modes"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>القطعة المحددة</h3>
+          <div id="comp-info" class="muted">انقر على أي قطعة في اللوحة.</div>
+        </div>
+        <div class="panel">
+          <h3>سجل العمل</h3>
+          <ol class="log" id="bench-log"></ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== TOOLS ===================== -->
+  <section class="section" id="sec-tools">
+    <div class="panel">
+      <h2>🛠️ أدوات فك القطع والأجهزة الإلكترونية</h2>
+      <p class="muted">انقر على أي أداة لعرض استخدامها ونصائح العمل والسلامة.</p>
+      <div class="grid cards-tools" id="tools-grid"></div>
+    </div>
+    <div class="panel">
+      <div class="board-head">
+        <div>
+          <h2>🎮 تمرين عملي: فك هاتف تجريبي</h2>
+          <p class="muted" id="dis-step">اختر الأداة المناسبة ثم انقر على الجزء المطلوب.</p>
+        </div>
+        <div class="row gap">
+          <label class="switch"><input type="checkbox" id="esd-strap"><span></span> سوار ESD</label>
+          <button class="btn ghost" id="dis-reset">↺ إعادة التمرين</button>
+        </div>
+      </div>
+      <div class="dis-layout">
+        <div class="dis-tools" id="dis-tools"></div>
+        <div class="dis-stage"><svg id="dis-svg" viewBox="0 0 520 420"></svg></div>
+        <div class="dis-status">
+          <div class="stat"><span>براغٍ مزالة</span><b id="dis-screws">0</b></div>
+          <div class="stat"><span>براغٍ متلفة</span><b id="dis-strip">0</b></div>
+          <div class="stat"><span>حرارة اللاصق</span><b id="dis-heat">0%</b></div>
+          <ol class="log" id="dis-log"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SCOPE ===================== -->
+  <section class="section" id="sec-scope">
+    <div class="scope-layout">
+      <aside class="panel">
+        <h3>🔬 اختر جهاز التكبير</h3>
+        <div id="scope-devices" class="dev-list"></div>
+        <div id="scope-desc" class="dev-desc"></div>
+      </aside>
+      <div class="panel scope-view">
+        <div class="board-head">
+          <h3>منظر العدسة — اسحب للتحريك، العجلة للتكبير، انقر على العيب</h3>
+          <div class="row gap">
+            <span class="badge" id="scope-found">0 / 0</span>
+            <button class="btn ghost sm" id="scope-capture">📸 التقاط</button>
+            <button class="btn ghost sm" id="scope-new">🎲 لوحة جديدة</button>
+          </div>
+        </div>
+        <div class="scope-canvas-wrap" id="scope-wrap">
+          <canvas id="scope-canvas" width="900" height="560"></canvas>
+          <div class="reticle"></div>
+          <div class="scope-hud" id="scope-hud"></div>
+        </div>
+        <div class="scope-controls">
+          <label>التكبير <input type="range" id="scope-zoom" min="1" max="10" step="0.1" value="1"><b id="scope-zoom-v">1x</b></label>
+          <label>البؤرة (Focus) <input type="range" id="scope-focus" min="0" max="100" value="50"><b id="scope-focus-v">50</b></label>
+          <label>الإضاءة <input type="range" id="scope-light" min="30" max="170" value="100"><b id="scope-light-v">100%</b></label>
+          <label class="switch"><input type="checkbox" id="scope-side"><span></span> إضاءة جانبية</label>
+        </div>
+        <div class="captures" id="scope-captures"></div>
+      </div>
+      <aside class="panel">
+        <h3>🧾 قائمة العيوب المطلوب اكتشافها</h3>
+        <ul class="defects" id="scope-defects"></ul>
+        <p class="muted small">تلميح: بعض العيوب لا تظهر إلا بتكبير عالٍ مع ضبط البؤرة جيدًا. أجهزة التكبير البسيطة لا تكفي لكل العيوب.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== CABINET ===================== -->
+  <section class="section" id="sec-cabinet">
+    <div class="cab-layout">
+      <div class="panel">
+        <h2>🗄️ دواليب القطع الإلكترونية</h2>
+        <p class="muted">انقر على أي درج لفتحه وأخذ قطع الغيار إلى مخزونك، ثم استخدمها في طاولة الإصلاح.</p>
+        <div class="cab-filter" id="cab-filter"></div>
+        <div class="cabinet" id="cabinet"></div>
+      </div>
+      <aside>
+        <div class="panel">
+          <h3>📦 مخزونك (صينية العمل)</h3>
+          <ul class="inv" id="inventory"></ul>
+        </div>
+        <div class="panel">
+          <h3>🎨 حاسبة ألوان المقاومة</h3>
+          <div class="res-preview"><svg id="res-svg" viewBox="0 0 300 70"></svg></div>
+          <div class="res-selects" id="res-selects"></div>
+          <div class="res-result" id="res-result"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== WIRES ===================== -->
+  <section class="section" id="sec-wires">
+    <div class="panel">
+      <h2>🧵 الأسلاك ومواد التوصيل في المعمل</h2>
+      <div class="grid cards-wires" id="wires-grid"></div>
+    </div>
+    <div class="grid cols-2">
+      <div class="panel">
+        <h3>🧮 حاسبة السلك (AWG)</h3>
+        <div class="form">
+          <label>مقاس السلك AWG <select id="awg"></select></label>
+          <label>الطول (متر، اتجاه واحد) <input type="number" id="awg-len" value="1" min="0.01" step="0.1"></label>
+          <label>التيار (أمبير) <input type="number" id="awg-cur" value="2" min="0" step="0.1"></label>
+          <label>جهد المصدر (فولت) <input type="number" id="awg-v" value="12" min="0.1" step="0.1"></label>
+        </div>
+        <div class="awg-out" id="awg-out"></div>
+      </div>
+      <div class="panel">
+        <h3>✅ قائمة الأسلاك التي تحتاجها في معملك</h3>
+        <p class="muted small">ضع علامة على ما تملكه — تُحفظ القائمة تلقائيًا في المتصفح.</p>
+        <ul class="checklist" id="wire-checklist"></ul>
+        <div class="progress"><div id="wire-progress"></div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>🎨 الترميز اللوني الشائع للأسلاك</h3>
+      <div class="grid color-codes" id="wire-colors"></div>
+    </div>
+  </section>
+
+  <!-- ===================== STATION ===================== -->
+  <section class="section" id="sec-station">
+    <div class="panel">
+      <div class="board-head">
+        <div>
+          <h2>♨️ محطة اللحام متعددة الأغراض (8 في 1)</h2>
+          <p class="muted">مكواة لحام + هواء ساخن + مزود طاقة DC + مسخن سفلي + شفاط دخان + عدّاد USB + مصباح UV + مكبر.</p>
+        </div>
+        <button class="btn power" id="st-main">⏻ المفتاح الرئيسي</button>
+      </div>
+      <div class="station" id="station"></div>
+    </div>
+    <div class="grid cols-2">
+      <div class="panel">
+        <h3>🧪 تمرين: لحام نقطة على اللوحة</h3>
+        <div class="form">
+          <label>نوع القصدير
+            <select id="sp-alloy">
+              <option value="sn63">Sn63/Pb37 (رصاص) — ينصهر 183°م</option>
+              <option value="sac">SAC305 (خالٍ من الرصاص) — ينصهر 217°م</option>
+            </select>
+          </label>
+          <label class="switch"><input type="checkbox" id="sp-flux" checked><span></span> استخدام فلكس</label>
+        </div>
+        <div class="sp-stage">
+          <svg id="sp-svg" viewBox="0 0 300 180"></svg>
+          <div class="sp-bar"><div id="sp-bar"></div></div>
+        </div>
+        <button class="btn big" id="sp-hold">✋ اضغط مع الاستمرار لتسخين النقطة وإضافة القصدير</button>
+        <div id="sp-result" class="sp-result"></div>
+      </div>
+      <div class="panel">
+        <h3>📋 دليل الإعدادات الموصى بها</h3>
+        <table class="table">
+          <thead><tr><th>المهمة</th><th>الأداة</th><th>الحرارة</th><th>ملاحظات</th></tr></thead>
+          <tbody>
+            <tr><td>لحام قطع عادية بقصدير رصاص</td><td>المكواة</td><td>300–340°م</td><td>2–3 ثوانٍ لكل نقطة</td></tr>
+            <tr><td>لحام بقصدير خالٍ من الرصاص</td><td>المكواة</td><td>340–380°م</td><td>استخدم فلكس جيد</td></tr>
+            <tr><td>فك قطع نافذة الأطراف</td><td>المكواة + شفاط</td><td>350–380°م</td><td>أضف قصديرًا طازجًا أولًا</td></tr>
+            <tr><td>فك قطع SMD صغيرة</td><td>الهواء الساخن</td><td>300–350°م</td><td>تدفق هواء 3–5</td></tr>
+            <tr><td>فك دارات متكاملة QFN/BGA</td><td>هواء + مسخن سفلي</td><td>350–400°م / 150°م</td><td>سخّن ببطء لتجنب التقوس</td></tr>
+            <tr><td>انكماش الأنابيب الحرارية</td><td>الهواء الساخن</td><td>150–200°م</td><td>تدفق منخفض</td></tr>
+            <tr><td>تشغيل لوحة 555</td><td>مزود DC</td><td>9 فولت / 0.5 أمبير</td><td>ضع حدًّا للتيار دائمًا</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toasts" id="toasts"></div>
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <button class="modal-x" id="modal-x">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/parts.js"></script>
+<script src="js/station.js"></script>
+<script src="js/cabinet.js"></script>
+<script src="js/bench.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/scope.js"></script>
+<script src="js/wires.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
