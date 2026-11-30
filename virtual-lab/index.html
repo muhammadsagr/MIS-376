@@ -27,14 +27,13 @@
 
 <nav class="tabs" id="tabs">
   <button class="tab active" data-tab="home">🏠 الرئيسية</button>
+  <button class="tab" data-tab="exp">🧫 التجارب العملية</button>
   <button class="tab" data-tab="bench">🧪 طاولة الفحص والإصلاح</button>
   <button class="tab" data-tab="tools">🛠️ أدوات الفك</button>
   <button class="tab" data-tab="scope">🔬 أجهزة التكبير</button>
   <button class="tab" data-tab="cabinet">🗄️ دواليب القطع</button>
   <button class="tab" data-tab="wires">🧵 الأسلاك</button>
   <button class="tab" data-tab="station">♨️ محطة اللحام</button>
-  <button class="tab" data-tab="room">🚪 تخطيط الغرفة</button>
-  <button class="tab" data-tab="shop">🛒 قائمة المشتريات</button>
 </nav>
 
 <main>
@@ -78,6 +77,50 @@
         </ul>
         <button class="btn danger sm" id="reset-all">إعادة ضبط المعمل بالكامل</button>
       </div>
+    </div>
+  </section>
+
+  <!-- ===================== EXPERIMENTS ===================== -->
+  <section class="section" id="sec-exp">
+    <div id="ex-list-view">
+      <div class="panel hero">
+        <h2>🧫 التجارب العملية التفاعلية</h2>
+        <p>تجارب موجّهة خطوة بخطوة باستخدام أدوات المعمل: <b>أدوات الفك</b>، <b>أجهزة التكبير</b>، <b>دواليب القطع</b>، <b>الأسلاك</b>، و<b>محطة اللحام متعددة الأغراض</b>. في كل خطوة اختر الأداة الصحيحة من صينية الأدوات ثم استخدمها على المشهد. في نهاية كل تجربة اختبار قصير وتقرير قابل للطباعة.</p>
+        <div class="row gap" id="ex-stats"></div>
+      </div>
+      <div class="grid ex-cards" id="ex-cards"></div>
+    </div>
+
+    <div id="ex-run-view" hidden>
+      <div class="panel ex-head">
+        <button class="btn ghost sm" id="ex-back">→ كل التجارب</button>
+        <div class="ex-title"><h2 id="ex-title"></h2><span class="muted small" id="ex-sub"></span></div>
+        <div class="ex-meters">
+          <span class="badge" id="ex-stepno"></span>
+          <span class="badge" id="ex-mist">❌ 0</span>
+          <span class="badge" id="ex-time">⏱ 0:00</span>
+        </div>
+        <div class="progress ex-prog"><div id="ex-prog"></div></div>
+      </div>
+      <div class="ex-layout">
+        <aside class="panel ex-guide">
+          <details class="ex-theory"><summary>🎯 الهدف والخلفية النظرية</summary><div id="ex-theory"></div></details>
+          <div class="ex-step" id="ex-step"></div>
+          <div class="row gap"><button class="btn sm ghost" id="ex-hint">💡 تلميح</button></div>
+          <div class="ex-param" id="ex-param"></div>
+          <h3 style="margin-top:1rem">📝 الملاحظات</h3>
+          <ol class="log" id="ex-log"></ol>
+        </aside>
+        <div class="panel ex-stage-panel">
+          <div class="ex-stage" id="ex-stage"><svg id="ex-svg" viewBox="0 0 600 360"></svg><div id="ex-fx"></div></div>
+          <div class="ex-cur" id="ex-cur">لم تختر أداة بعد</div>
+        </div>
+        <aside class="panel ex-tray">
+          <h3>🧰 صينية الأدوات</h3>
+          <div id="ex-tray"></div>
+        </aside>
+      </div>
+      <div class="panel" id="ex-end" hidden></div>
     </div>
   </section>
 
@@ -306,69 +349,6 @@
     </div>
   </section>
 
-  <!-- ===================== ROOM ===================== -->
-  <section class="section" id="sec-room">
-    <div class="panel">
-      <div class="board-head">
-        <div>
-          <h2>🚪 الواجهة — مدخل الغرفة ومساحة الحركة وكرسي العمل</h2>
-          <p class="muted">اضبط طولك ووضعية العمل لتحصل على الارتفاعات المناسبة لك، وانقر على أي عنصر في الرسم لعرض مواصفاته.</p>
-        </div>
-        <div class="row gap" id="room-views">
-          <button class="btn on" data-view="front">🧱 الواجهة الأمامية</button>
-          <button class="btn" data-view="plan">🗺️ المسقط الأفقي</button>
-        </div>
-      </div>
-      <div class="room-layout">
-        <div class="room-stage"><svg id="room-svg" viewBox="0 0 900 600"></svg></div>
-        <aside>
-          <div class="form one">
-            <label>طولك (سم): <b id="rm-h-v">175</b><input type="range" id="rm-h" min="150" max="200" value="175"></label>
-            <label>وضعية العمل
-              <select id="rm-mode">
-                <option value="sit">جلوس — طاولة مكتب عادية</option>
-                <option value="high">كرسي عالٍ — طاولة 90 سم</option>
-                <option value="stand">وقوف</option>
-              </select>
-            </label>
-            <label>عرض باب الغرفة (سم): <b id="rm-door-v">90</b><input type="range" id="rm-door" min="70" max="120" step="5" value="90"></label>
-            <label>عرض ممر الحركة (سم): <b id="rm-walk-v">110</b><input type="range" id="rm-walk" min="60" max="160" step="5" value="110"></label>
-          </div>
-          <div class="awg-out" id="rm-out"></div>
-          <div id="rm-info" class="dev-desc">انقر على الباب أو الممر أو الكرسي أو الطاولة في الرسم.</div>
-        </aside>
-      </div>
-    </div>
-    <div class="grid cols-2">
-      <div class="panel">
-        <h3>✅ فحص المدخل ومساحة الحركة</h3>
-        <ul class="checks" id="rm-checks"></ul>
-      </div>
-      <div class="panel">
-        <h3>🪑 مواصفات كرسي العمل المناسب</h3>
-        <ul class="safety good" id="rm-chair"></ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== SHOP ===================== -->
-  <section class="section" id="sec-shop">
-    <div class="panel">
-      <div class="board-head">
-        <div>
-          <h2>🛒 12. القائمة الشاملة لما ستحتاج إلى شرائه</h2>
-          <p class="muted">رُتّبت حسب الأولوية: ابدأ بـ<b>الأساسيات</b> ثم أضف الباقي تدريجيًا. علّم ما اشتريته واكتب السعر لتعرف الميزانية. كل شيء يُحفظ في متصفحك.</p>
-        </div>
-        <div class="row gap">
-          <button class="btn ghost" id="shop-print">🖨️ طباعة القائمة</button>
-          <button class="btn ghost" id="shop-csv">⬇️ تصدير CSV</button>
-        </div>
-      </div>
-      <div class="shop-summary" id="shop-summary"></div>
-      <div class="cab-filter" id="shop-filter"></div>
-      <div id="shop-list"></div>
-    </div>
-  </section>
 </main>
 
 <div class="toasts" id="toasts"></div>
@@ -387,8 +367,8 @@
 <script src="js/tools.js"></script>
 <script src="js/scope.js"></script>
 <script src="js/wires.js"></script>
-<script src="js/room.js"></script>
-<script src="js/shop.js"></script>
+<script src="js/exp-engine.js"></script>
+<script src="js/exp-data.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
