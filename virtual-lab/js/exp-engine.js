@@ -260,7 +260,7 @@ Lab.Exp = (() => {
     const score = Math.round(stepScore * 0.7 + quizScore * 0.3);
     const stars = score >= 85 ? 3 : score >= 65 ? 2 : 1;
     const prev = progress[R.exp.id];
-    if (!prev || prev.score < score) { progress[R.exp.id] = { score, stars }; localStorage.setItem(KEY, JSON.stringify(progress)); }
+    if (!prev || prev.score < score) { progress[R.exp.id] = { score, stars }; try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch (e) {} }
     Lab.addScore(Math.round(score / 4), 'إكمال تجربة: ' + R.exp.title);
     const e = R.exp, idx = Lab.EXPERIMENTS.indexOf(e), next = Lab.EXPERIMENTS[idx + 1];
     const mm = `${Math.floor(R.time / 60)}:${String(R.time % 60).padStart(2, '0')}`;

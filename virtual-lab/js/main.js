@@ -46,7 +46,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') Lab.closeModal(); });
   $('#reset-all').onclick = () => {
     if (!confirm('هل تريد حذف النقاط والمخزون وإعادة ملء الدواليب؟')) return;
-    localStorage.removeItem(Lab.SAVE_KEY); localStorage.removeItem('vlab-wires'); location.reload();
+    try { localStorage.removeItem(Lab.SAVE_KEY); localStorage.removeItem('vlab-wires'); localStorage.removeItem('vlab-exp-v1'); } catch (e) {} location.reload();
   };
 
   Lab.Station.build();

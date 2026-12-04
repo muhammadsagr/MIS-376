@@ -70,7 +70,8 @@ Lab.Wires = (() => {
     s.value = 22;
     ['#awg', '#awg-len', '#awg-cur', '#awg-v'].forEach(id => $(id).addEventListener('input', calc));
     calc();
-    const saved = JSON.parse(localStorage.getItem('vlab-wires') || '[]');
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem('vlab-wires') || '[]'); } catch (e) {}
     const ul = $('#wire-checklist');
     const prog = () => { const n = ul.querySelectorAll('input:checked').length; $('#wire-progress').style.width = (n / CHECK.length * 100) + '%'; };
     CHECK.forEach(([t, sub], i) => {
@@ -78,7 +79,7 @@ Lab.Wires = (() => {
       li.querySelector('input').onchange = e => {
         li.classList.toggle('done', e.target.checked);
         const all = [...ul.querySelectorAll('input')].map((x, j) => x.checked ? j : -1).filter(j => j >= 0);
-        localStorage.setItem('vlab-wires', JSON.stringify(all)); prog();
+        try { localStorage.setItem('vlab-wires', JSON.stringify(all)); } catch (e) {} prog();
       };
       ul.appendChild(li);
     });
